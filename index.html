@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vulkan Moçambique | Investimentos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0088cc;
+            --secondary: #28a745;
+            --dark: #121212;
+            --gold: #ffcf33;
+            --glass: rgba(255, 255, 255, 0.95);
+        }
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); 
+            margin: 0; 
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .bg-glow {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 136, 204, 0.15), transparent 80%);
+            animation: pulse 8s infinite alternate;
+            z-index: -1;
+        }
+        @keyframes pulse { from { opacity: 0.5; } to { opacity: 1; } }
+
+        .box { 
+            background: var(--glass); 
+            backdrop-filter: blur(15px);
+            padding: 30px; 
+            border-radius: 25px; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3); 
+            width: 85%; 
+            max-width: 400px; 
+            margin: 40px auto; 
+            animation: fadeIn 0.8s ease-out;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        h1, h2, h3 { color: var(--dark); font-weight: 700; text-align: center; }
+        .vulkan-logo { color: var(--primary); font-size: 28px; letter-spacing: 2px; margin-bottom: 10px; display: block; text-align: center; }
+
+        input { 
+            width: 100%; padding: 15px; margin: 12px 0; 
+            border: 2px solid #e1e1e1; border-radius: 15px; 
+            font-size: 16px; box-sizing: border-box; transition: 0.3s;
+        }
+
+        button { 
+            width: 100%; padding: 16px; margin: 10px 0; 
+            border: none; border-radius: 15px; 
+            font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.4s;
+            box-sizing: border-box;
+        }
+        button:hover { transform: translateY(-3px); filter: brightness(1.1); }
+
+        .btn-main { background: linear-gradient(to right, #0088cc, #0055ff); color: white; box-shadow: 0 10px 20px rgba(0,85,255,0.3); }
+        .btn-secondary { background: #f8f9fa; color: #333; border: 1px solid #ddd; }
+        .btn-investir { background: linear-gradient(to right, #28a745, #1e7e34); color: white; }
+
+        .nav-bottom { 
+            position: fixed; bottom: 0; left: 0; right: 0; 
+            background: white; display: none; 
+            justify-content: space-around; padding: 15px 0; 
+            border-radius: 25px 25px 0 0;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.2); z-index: 1000;
+        }
+        .nav-item { border: none; background: none; font-size: 12px; color: #777; cursor: pointer; font-family: 'Poppins'; }
+        .nav-item.active { color: var(--primary); font-weight: 700; }
+
+        .saldo-card { 
+            background: #1a1a1a; color: var(--gold); padding: 25px; 
+            border-radius: 20px; text-align: center; margin-bottom: 25px;
+        }
+
+        /* Estilo dos Novos Planos */
+        .card-plano { 
+            background: white; padding: 20px; border-radius: 18px; 
+            margin-bottom: 15px; border-left: 6px solid var(--secondary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: left;
+        }
+        .prazo-tag { background: #e8f5e9; color: #2e7d32; padding: 4px 10px; border-radius: 10px; font-size: 12px; font-weight: bold; }
+
+        .dados-Samuel {
+            background: #f0f7ff; border: 2px dashed var(--primary);
+            padding: 15px; border-radius: 15px; margin: 15px 0;
+        }
+
+        #register-screen, #dashboard-screen, #payment-screen, #payment-details, #withdraw-screen, #invite-screen, #profile-screen { 
+            display: none; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <div id="welcome-screen" class="box" style="margin-top: 100px;">
+        <span class="vulkan-logo"><b>VULKAN</b></span>
+        <h2>Moçambique</h2>
+        <p style="text-align: center; color: #666; font-size: 14px;">Ganhe dinheiro de forma inteligente.</p>
+        <button class="btn-main" onclick="showScreen('login-screen')">Entrar na Conta</button>
+        <button class="btn-secondary" onclick="showScreen('register-screen')">Criar Conta</button>
+    </div>
+
+    <div id="login-screen" class="box">
+        <h3>Entrar</h3>
+        <input type="tel" id="loginPhone" placeholder="Número de Telefone">
+        <input type="password" id="loginCode" placeholder="Senha de 6 dígitos">
+        <button class="btn-main" onclick="handleLogin()">Entrar Agora</button>
+        <button class="btn-secondary" onclick="showScreen('welcome-screen')">Voltar</button>
+    </div>
+
+    <div id="register-screen" class="box">
+        <h3>Registar</h3>
+        <p style="text-align: center; color: var(--secondary); font-size: 13px;"><b>Receba 50 MT de bónus automático!</b></p>
+        <input type="tel" id="regPhone" placeholder="Número de Telefone">
+        <input type="password" id="regCode" placeholder="Criar Senha">
+        <input type="password" id="regConfirm" placeholder="Confirmar Senha">
+        <button class="btn-main" onclick="handleRegister()">Criar Minha Conta</button>
+    </div>
+
+    <div id="dashboard-screen" class="box">
+        <div class="saldo-card">
+            <span style="font-size: 12px; opacity: 0.7;">MEU SALDO</span>
+            <h2 id="userSaldo" style="margin: 5px 0; color: var(--gold);">50.00 MT</h2>
+        </div>
+        
+        <h3>Oportunidades</h3>
+
+        <div class="card-plano">
+            <span class="prazo-tag">Tempo: 20 dias</span>
+            <p style="margin: 10px 0;">Investir: <b>300 MT</b> <br> Retorno: <b style="color: var(--secondary);">700 MT</b></p>
+            <button class="btn-investir" onclick="showScreen('payment-screen')">Investir</button>
+        </div>
+
+        <div class="card-plano">
+            <span class="prazo-tag">Tempo: 20 dias</span>
+            <p style="margin: 10px 0;">Investir: <b>500 MT</b> <br> Retorno: <b style="color: var(--secondary);">1.100 MT</b></p>
+            <button class="btn-investir" onclick="showScreen('payment-screen')">Investir</button>
+        </div>
+
+        <div class="card-plano">
+            <span class="prazo-tag">Tempo: 15 dias</span>
+            <p style="margin: 10px 0;">Investir: <b>1.020 MT</b> <br> Retorno: <b style="color: var(--secondary);">2.200 MT</b></p>
+            <button class="btn-investir" onclick="showScreen('payment-screen')">Investir</button>
+        </div>
+
+        <div class="card-plano">
+            <span class="prazo-tag">Tempo: 15 dias</span>
+            <p style="margin: 10px 0;">Investir: <b>5.000 MT</b> <br> Retorno: <b style="color: var(--secondary);">11.000 MT</b></p>
+            <button class="btn-investir" onclick="showScreen('payment-screen')">Investir</button>
+        </div>
+    </div>
+
+    <div id="withdraw-screen" class="box">
+        <h3>Levantamento</h3>
+        <p style="text-align: center; font-size: 12px; color: #555;">Horário: <b>08:00 às 20:00</b></p>
+        <p style="text-align: center; font-size: 11px; color: #999;">Mínimo: 100 MT | Máximo: 50.000 MT</p>
+        
+        <input type="number" id="valRetirada" placeholder="Valor em Meticais">
+        <button class="btn-main" onclick="processarRetirada()">Enviar Pedido</button>
+        <p id="msgRetirada" style="text-align: center; font-size: 13px; font-weight: bold; margin-top: 10px;"></p>
+    </div>
+
+    <div id="payment-screen" class="box">
+        <h3>Escolha o Operador</h3>
+        <button style="background: #d9534f; color: white;" onclick="showPaymentDetails('M-Pesa')">M-Pesa</button>
+        <button style="background: #ffc107; color: black;" onclick="showPaymentDetails('e-Mola')">e-Mola</button>
+        <button class="btn-secondary" onclick="showScreen('dashboard-screen')">Cancelar</button>
+    </div>
+
+    <div id="payment-details" class="box">
+        <h3 id="opTitle">Pagamento</h3>
+        <div class="dados-Samuel">
+            <p><b>Nome:</b> SAMUEL FRANCISCO</p>
+            <p><b>Número:</b> <span id="opNumber" style="font-size: 20px; color: var(--primary); font-weight: bold;"></span></p>
+        </div>
+        <button class="btn-main" onclick="window.open('https://wa.me/258842250940')">Enviar Recibo</button>
+        <button class="btn-secondary" onclick="showScreen('payment-screen')">Voltar</button>
+    </div>
+
+    <nav class="nav-bottom" id="main-nav">
+        <button class="nav-item active" onclick="navigate('dashboard-screen', this)">🏠<br>Início</button>
+        <button class="nav-item" onclick="navigate('withdraw-screen', this)">💰<br>Retirar</button>
+        <button class="nav-item" onclick="navigate('invite-screen', this)">🤝<br>Convidar</button>
+        <button class="nav-item" onclick="navigate('profile-screen', this)">👤<br>Perfil</button>
+    </nav>
+
+    <div id="invite-screen" class="box">
+        <h3>Convidar</h3>
+        <button class="btn-main" style="background: #25D366;" onclick="window.open('https://wa.me/?text=Ganhe+com+a+Vulkan')">WhatsApp</button>
+    </div>
+
+    <div id="profile-screen" class="box">
+        <h3>Perfil</h3>
+        <p style="text-align: center;">Número: <b id="profFone"></b></p>
+        <button class="btn-main" style="background: #d9534f;" onclick="location.reload()">Sair</button>
+    </div>
+
+    <script>
+        let saldoAtual = 50.00; // Começa com o bónus
+
+        function showScreen(id) {
+            document.querySelectorAll('.box').forEach(s => s.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
+            const memberScreens = ['dashboard-screen', 'withdraw-screen', 'invite-screen', 'profile-screen', 'payment-screen', 'payment-details'];
+            document.getElementById('main-nav').style.display = memberScreens.includes(id) ? 'flex' : 'none';
+        }
+
+        function navigate(id, btn) {
+            showScreen(id);
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function handleRegister() {
+            const fone = document.getElementById('regPhone').value;
+            const code = document.getElementById('regCode').value;
+            if(fone.length < 9) return alert("Número inválido.");
+            localStorage.setItem('v_user', fone);
+            localStorage.setItem('v_pass', code);
+            alert("✨ Conta criada! Ganhou 50 MT.");
+            showScreen('login-screen');
+        }
+
+        function handleLogin() {
+            const fone = document.getElementById('loginPhone').value;
+            const code = document.getElementById('loginCode').value;
+            if(fone === localStorage.getItem('v_user') && code === localStorage.getItem('v_pass')) {
+                document.getElementById('profFone').innerText = fone;
+                showScreen('dashboard-screen');
+            } else { alert("Dados incorretos."); }
+        }
+
+        function showPaymentDetails(op) {
+            showScreen('payment-details');
+            document.getElementById('opTitle').innerText = op;
+            document.getElementById('opNumber').innerText = (op === 'M-Pesa') ? '842250940' : '869837094';
+        }
+
+        // LÓGICA DE RETIRADA COM AS REGRAS PEDIDAS
+        function processarRetirada() {
+            const valor = parseFloat(document.getElementById('valRetirada').value);
+            const msg = document.getElementById('msgRetirada');
+            const agora = new Date();
+            const hora = agora.getHours();
+
+            // Verificar Horário (08h às 20h)
+            if (hora < 8 || hora >= 20) {
+                msg.style.color = "orange";
+                msg.innerText = "Levantamentos apenas das 08:00h às 20:00h.";
+                return;
+            }
+
+            // Verificar Valor Mínimo
+            if (valor < 100) {
+                msg.style.color = "red";
+                msg.innerText = "Valor mínimo é 100 meticais";
+                return;
+            }
+
+            // Verificar Valor Máximo
+            if (valor > 50000) {
+                msg.style.color = "red";
+                msg.innerText = "Valor máximo é 50.000 meticais";
+                return;
+            }
+
+            // Verificar Saldo
+            if (valor > saldoAtual) {
+                msg.style.color = "red";
+                msg.innerText = "Saldo insuficiente";
+            } else {
+                saldoAtual -= valor;
+                document.getElementById('userSaldo').innerText = saldoAtual.toFixed(2) + " MT";
+                msg.style.color = "green";
+                msg.innerText = "Sucesso";
+                alert("Pedido de levantamento enviado com sucesso!");
+            }
+        }
+
+        showScreen('welcome-screen');
+    </script>
+</body>
+</html>
